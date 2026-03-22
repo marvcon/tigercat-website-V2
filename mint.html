@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TIGERCAT • Mint</title>
+  <meta name="description" content="TIGERCAT and Golden Bengal Genesis on Solana." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container nav-inner">
+    <a class="brand" href="index.html">
+      <img src="assets/img/tigercat-logo.jpg" alt="TIGERCAT logo">
+      <span>TIGERCAT</span>
+    </a>
+    <button class="btn btn-secondary mobile-toggle" onclick="toggleMenu()">Menu</button>
+    <div class="links">
+      <a data-page="index.html" href="index.html">Home</a>
+      <a data-page="golden-bengal.html" href="golden-bengal.html">Golden Bengal</a>
+      <a data-page="collection.html" href="collection.html">Collection</a>
+      <a data-page="mint.html" href="mint.html">Mint</a>
+      <a data-page="whitelist.html" href="whitelist.html">Whitelist</a>
+      <a data-page="roadmap.html" href="roadmap.html">Roadmap</a>
+      <a data-page="team.html" href="team.html">Team</a>
+      <a data-page="faq.html" href="faq.html">FAQ</a>
+    </div>
+  </div>
+</nav>
+
+
+<section class="section">
+  <div class="container grid-2">
+    <div>
+      <span class="eyebrow">Solana mint page</span>
+      <h1 class="section-title">Mint - Under Construction</h1>
+      <p class="section-lead">Wallet connect is set up for Phantom. The UI is ready for your real Solana mint configuration.</p>
+      <div class="notice" style="margin-top:1rem">Once you send your final Solana mint details, this page can be wired to the actual mint flow.</div>
+    </div>
+    <div class="card">
+      <img id="mint-preview" src="assets/img/golden_bengal_1.png" alt="Mint preview" style="border-radius:22px; margin-bottom:1rem">
+      <div class="form">
+        <button class="btn btn-secondary" id="connect-btn" type="button">Connect Phantom</button>
+        <select id="edition">
+          <option value="assets/img/golden_bengal_1.png">Golden Bengal Glow</option>
+          <option value="assets/img/golden_bengal_2.png">Neon Bengal</option>
+          <option value="assets/img/golden_bengal_3.png">Street Bengal</option>
+          <option value="assets/img/golden_bengal_7.png">Pop Bengal</option>
+        </select>
+        <div class="grid-2">
+          <input class="input" id="qty" type="number" min="1" max="3" value="1">
+          <input class="input" id="price" value="0.50 SOL" readonly>
+        </div>
+        <button class="btn btn-primary" id="mint-btn" type="button">Mint Now</button>
+        <div id="wallet-status" class="small">Wallet not connected.</div>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module">
+const connectBtn=document.getElementById('connect-btn');
+const walletStatus=document.getElementById('wallet-status');
+const edition=document.getElementById('edition');
+const preview=document.getElementById('mint-preview');
+const qty=document.getElementById('qty');
+const price=document.getElementById('price');
+const mintBtn=document.getElementById('mint-btn');
+let wallet=null;
+const updatePrice=()=>{const q=Math.max(1,Math.min(3,parseInt(qty.value||1))); qty.value=q; price.value=(q*0.5).toFixed(2)+' SOL';};
+qty?.addEventListener('input', updatePrice); updatePrice();
+edition?.addEventListener('change', ()=> preview.src=edition.value);
+connectBtn?.addEventListener('click', async ()=>{
+  if(window.solana?.isPhantom){
+    try{ const res=await window.solana.connect(); wallet=res.publicKey.toString(); walletStatus.textContent='Connected: '+wallet.slice(0,4)+'...'+wallet.slice(-4); connectBtn.textContent='Wallet Connected'; }
+    catch(err){ walletStatus.textContent='Wallet connection was cancelled or failed.'; }
+  } else {
+    walletStatus.innerHTML='Phantom not found. <a href="https://phantom.app/" target="_blank" rel="noopener">Install Phantom</a>.';
+  }
+});
+mintBtn?.addEventListener('click', ()=>{
+  if(!wallet){ alert('Connect Phantom first.'); return; }
+  alert('Mint UI is ready. Send your final Solana mint details to activate the live on-chain mint.');
+});
+</script>
+
+<footer class="footer">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center">
+      <div>© 2026 TIGERCAT • Golden Bengal Genesis • Solana community project</div>
+      <div><a href="index.html">Home</a> · <a href="mint.html">Mint</a> · <a href="whitelist.html">Whitelist</a></div>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
